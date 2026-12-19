@@ -1,1 +1,51 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HANSRAJ JARVIS</title>
+<style>
+body{background:#020817;color:#00d9ff;text-align:center;font-family:Arial;padding:25px}
+h1{text-shadow:0 0 15px #00aaff}
+.core{margin:50px auto;width:170px;height:170px;border:4px solid #00cfff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 40px #008cff;font-size:65px}
+button{background:#063b68;color:white;border:1px solid #00d9ff;padding:15px;margin:8px;border-radius:12px;font-size:17px}
+#answer{color:white;margin:25px}
+</style>
+</head>
+<body>
+<h1>HANSRAJ JARVIS</h1>
+<p>PERSONAL AI ASSISTANT</p>
+<div class="core">J</div>
+<button onclick="start()">🎙️ START JARVIS</button>
+<button onclick="stop()">STOP</button>
+<div id="answer">नमस्ते Hansraj! मैं तैयार हूँ।</div>
+<script>
+let r;
+function say(t){
+ document.getElementById("answer").innerText=t;
+ let s=new SpeechSynthesisUtterance(t);
+ s.lang="hi-IN";
+ speechSynthesis.speak(s);
+}
+function start(){
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){say("Chrome में Voice Recognition उपलब्ध नहीं है।");return;}
+ r=new SR();
+ r.lang="hi-IN";
+ r.onresult=e=>{
+ let q=e.results[0][0].transcript.toLowerCase();
+ if(q.includes("नमस्ते"))say("नमस्ते Hansraj!");
+ else if(q.includes("समय"))say(new Date().toLocaleTimeString("hi-IN"));
+ else if(q.includes("तारीख"))say(new Date().toLocaleDateString("hi-IN"));
+ else if(q.includes("यूट्यूब")){say("YouTube खोल रहा हूँ");window.open("https://youtube.com","_blank");}
+ else if(q.includes("गूगल")){say("Google खोल रहा हूँ");window.open("https://google.com","_blank");}
+ else say("आपने कहा "+q);
+ };
+ r.start();
+}
+function stop(){if(r)r.stop();speechSynthesis.cancel();}
+</script>
+</body>
+</html>
+
